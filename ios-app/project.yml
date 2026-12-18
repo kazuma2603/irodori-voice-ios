@@ -1,0 +1,49 @@
+# XcodeGen spec for IrodoriVoice.
+#
+# There is no committed .xcodeproj: CI runs `xcodegen generate` from this
+# file, then builds unsigned (CODE_SIGNING_ALLOWED=NO). Signing happens
+# later on Windows via AltStore Classic + a free Apple ID, so this spec
+# intentionally contains no team ID, certificate, or secret.
+#
+# Keep PRODUCT_BUNDLE_IDENTIFIER stable across builds. Changing it makes
+# AltStore treat the app as a different app and consumes another of the
+# free account's limited App IDs (10 per 7 days).
+name: IrodoriVoice
+options:
+  bundleIdPrefix: com.irodorivoice
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+targets:
+  IrodoriVoice:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    info:
+      path: Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.irodorivoice.app
+        PRODUCT_NAME: IrodoriVoice
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+        # Unsigned CI build; AltStore re-signs with the user's free Apple ID.
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"
+        CODE_SIGN_IDENTITY: ""
+        DEVELOPMENT_TEAM: ""
+        ENABLE_PREVIEWS: "NO"
+schemes:
+  IrodoriVoice:
+    build:
+      targets:
+        IrodoriVoice: all
+    run:
+      config: Release
+    archive:
+      config: Release
