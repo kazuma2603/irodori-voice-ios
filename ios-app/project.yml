@@ -22,12 +22,16 @@ targets:
       - Sources
     info:
       path: Info.plist
+      properties:
+        NSBluetoothAlwaysUsageDescription: MuseアプリとのペアリングのためにBluetoothを使います。
+        NSMicrophoneUsageDescription: 押して話す音声入力のためにマイクを使います。
+        NSLocalNetworkUsageDescription: 同一ネットワーク上の機器と通信するためにローカルネットワークを使います。
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.irodorivoice.app
         PRODUCT_NAME: IrodoriVoice
         MARKETING_VERSION: "0.1.0"
-        CURRENT_PROJECT_VERSION: "1"
+        CURRENT_PROJECT_VERSION: "2"
         TARGETED_DEVICE_FAMILY: "1"
         SWIFT_VERSION: "5.0"
         IPHONEOS_DEPLOYMENT_TARGET: "17.0"
